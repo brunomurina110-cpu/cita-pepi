@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cita con Pepi 💖</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Correo configurado -->
+        <form id="dateForm" action="https://formsubmit.co/brunomurina110@gmail.com" method="POST">
+            <!-- Configuración FormSubmit -->
+            <input type="hidden" name="_subject" value="¡Nueva cita con Pepi! 💖">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" id="nextUrl" value="">
+            <input type="hidden" name="_template" value="table">
+
+            <!-- Campos ocultos para recolectar la data -->
+            <input type="hidden" name="Fecha" id="inputFecha">
+            <input type="hidden" name="Hora" id="inputHora">
+            <input type="hidden" name="Lugar" id="inputLugar">
+            <input type="hidden" name="Comida" id="inputComida">
+
+            <!-- Pantalla 1: Calendario -->
+            <div id="step1" class="step active">
+                <h1>Hola Pepi 💖</h1>
+                <p>Quiero invitarte a una cita. Elige cuándo te gustaría:</p>
+                <div class="input-group">
+                    <label for="fecha">Fecha de la cita:</label>
+                    <input type="date" id="fecha" required>
+                </div>
+                <div class="input-group">
+                    <label for="hora">Horario aproximado:</label>
+                    <input type="time" id="hora" required>
+                </div>
+                <button type="button" class="btn primary" onclick="nextStep(1, 2)">Siguiente ✨</button>
+            </div>
+
+            <!-- Pantalla 2: Afuera o en casa -->
+            <div id="step2" class="step">
+                <h1>¿Qué preferís hacer? 🍽️</h1>
+                <p>Elige tu plan ideal para la cita:</p>
+                <div class="options-grid">
+                    <button type="button" class="option-card" onclick="selectPlan('Comer afuera', 3)">
+                        <span class="emoji">🍕</span>
+                        <span>Comer afuera</span>
+                    </button>
+                    <button type="button" class="option-card" onclick="selectPlan('Comer en casa', 4)">
+                        <span class="emoji">🏡</span>
+                        <span>Comer en casa</span>
+                    </button>
+                </div>
+                <button type="button" class="btn secondary back-btn" onclick="prevStep(2, 1)">🔙 Volver atrás</button>
+            </div>
+
+            <!-- Pantalla 3: Opciones Afuera -->
+            <div id="step3" class="step">
+                <h1>¿Qué se te antoja comer? 😋</h1>
+                <div class="options-grid">
+                    <button type="button" class="option-card" onclick="selectFood('Pizza', 5)"><span class="emoji">🍕</span>Pizza</button>
+                    <button type="button" class="option-card" onclick="selectFood('Hamburguesas', 5)"><span class="emoji">🍔</span>Hamburguesas</button>
+                    <button type="button" class="option-card" onclick="selectFood('Bodegón', 5)"><span class="emoji">🥩</span>Bodegón</button>
+                    <button type="button" class="option-card" onclick="selectFood('Pasta', 5)"><span class="emoji">🍝</span>Pasta</button>
+                    <button type="button" class="option-card" onclick="selectFood('Sushi', 5)"><span class="emoji">🍣</span>Sushi</button>
+                    <button type="button" class="option-card" onclick="selectFood('Otro distinto', 5)"><span class="emoji">✨</span>Otro distinto</button>
+                </div>
+                <button type="button" class="btn secondary back-btn" onclick="prevStep(3, 2)">🔙 Volver atrás</button>
+            </div>
+
+            <!-- Pantalla 4: Opciones en Casa -->
+            <div id="step4" class="step">
+                <h1>Cenita en casa 🥰</h1>
+                <p>¿Qué te gustaría comer?</p>
+                
+                <button type="button" class="btn primary mb-4" onclick="selectFood('Cualquier cosa me viene bien 😊', 5)">
+                    Cualquier cosa me viene bien 😊
+                </button>
+                
+                <p class="divider">O cuéntame exactamente qué quieres:</p>
+                
+                <textarea id="customFood" placeholder="Ej: Milanesas con puré, o pidamos unas empanadas..." rows="4"></textarea>
+                <button type="button" class="btn primary mt-4" onclick="submitCustomFood()">Continuar ✨</button>
+                
+                <button type="button" class="btn secondary back-btn mt-4" onclick="prevStep(4, 2)">🔙 Volver atrás</button>
+            </div>
+
+            <!-- Pantalla 5: Confirmación -->
+            <div id="step5" class="step">
+                <h1>¡Todo listo! 🎉</h1>
+                <div class="summary-card">
+                    <p><strong>📅 Fecha:</strong> <span id="resFecha"></span></p>
+                    <p><strong>⏰ Hora:</strong> <span id="resHora"></span></p>
+                    <p><strong>📍 Plan:</strong> <span id="resLugar"></span></p>
+                    <p><strong>🍽️ Comida:</strong> <span id="resComida"></span></p>
+                </div>
+                <p class="mt-4 text-center">¿Estás de acuerdo con este hermoso plan?</p>
+                
+                <button type="submit" class="btn confirm-btn mt-4">¡Confirmar Cita! 💖</button>
+                <button type="button" class="btn secondary back-btn mt-4" onclick="goBackToFoodSelection()">🔙 Me confundí, quiero cambiar</button>
+            </div>
+            
+            <!-- Pantalla 6: Éxito -->
+            <div id="step6" class="step">
+                <h1>¡Cita confirmada! 🥰</h1>
+                <p class="mt-4 text-center">Ya recibí tu respuesta.</p>
+                <p class="mt-4 text-center" style="font-size: 1.2rem; font-weight: 600;">¡Nos vemos ese día, hermosa! ❤️</p>
+            </div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
